@@ -42,7 +42,7 @@
 /* Private variables ---------------------------------------------------------*/
 
 /* USER CODE BEGIN PV */
-int count_0 = 2, count_1 = 2, state = 0;
+int count_0 = 5, count_1 = 3, count_2 = 2, state = 0;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -94,26 +94,37 @@ int main(void)
   /* USER CODE BEGIN WHILE */
   while (1)
   {
-	  switch (state){
+	 switch(state){
 	  case 0:
 		  HAL_GPIO_WritePin(RED_LED_GPIO_Port, RED_LED_Pin, 0);
 		  HAL_GPIO_WritePin(YELLOW_LED_GPIO_Port, YELLOW_LED_Pin, 1);
-		  count_0 --;
+		  HAL_GPIO_WritePin(GREEN_LED_GPIO_Port, GREEN_LED_Pin, 1);
+		  count_0--;
 		  if (count_0 == 0){
 			  state = 1;
-			  count_0 = 2;
+			  count_0 = 5;
 		  }
 		  break;
-
 	  case 1:
 		  HAL_GPIO_WritePin(RED_LED_GPIO_Port, RED_LED_Pin, 1);
-		  HAL_GPIO_WritePin(YELLOW_LED_GPIO_Port, YELLOW_LED_Pin, 0);
-		  count_1 --;
-		  if (count_1 == 0){
-			  state = 0;
-			  count_1 = 2;
-		  }
-		  break;
+		  HAL_GPIO_WritePin(YELLOW_LED_GPIO_Port, YELLOW_LED_Pin, 1);
+		  HAL_GPIO_WritePin(GREEN_LED_GPIO_Port, GREEN_LED_Pin, 0);
+		 count_1--;
+		 if (count_1 == 0){
+		 	state = 2;
+		 	count_1 = 3;
+	     }
+		 break;
+	  case 2:
+	  		  HAL_GPIO_WritePin(RED_LED_GPIO_Port, RED_LED_Pin, 1);
+	  		  HAL_GPIO_WritePin(YELLOW_LED_GPIO_Port, YELLOW_LED_Pin, 0);
+	  		  HAL_GPIO_WritePin(GREEN_LED_GPIO_Port, GREEN_LED_Pin, 1);
+	  		 count_2--;
+	  		 if (count_2 == 0){
+	  		 	state = 0;
+	  		 	count_2 = 2;
+	  	     }
+	  		 break;
 	  }
 	  HAL_Delay(1000);
     /* USER CODE END WHILE */
@@ -175,10 +186,10 @@ static void MX_GPIO_Init(void)
   __HAL_RCC_GPIOA_CLK_ENABLE();
 
   /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(GPIOA, RED_LED_Pin|YELLOW_LED_Pin, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(GPIOA, RED_LED_Pin|YELLOW_LED_Pin|GREEN_LED_Pin, GPIO_PIN_RESET);
 
-  /*Configure GPIO pins : RED_LED_Pin YELLOW_LED_Pin */
-  GPIO_InitStruct.Pin = RED_LED_Pin|YELLOW_LED_Pin;
+  /*Configure GPIO pins : RED_LED_Pin YELLOW_LED_Pin GREEN_LED_Pin */
+  GPIO_InitStruct.Pin = RED_LED_Pin|YELLOW_LED_Pin|GREEN_LED_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;

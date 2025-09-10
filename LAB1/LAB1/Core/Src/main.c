@@ -42,7 +42,8 @@
 /* Private variables ---------------------------------------------------------*/
 
 /* USER CODE BEGIN PV */
-int count_0 = 5, count_1 = 3, count_2 = 2, state = 0;
+int Count_RED = 5, Count_YELLOW = 2, Count_GREEN = 3;
+int State=0;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -94,39 +95,92 @@ int main(void)
   /* USER CODE BEGIN WHILE */
   while (1)
   {
-	 switch(state){
-	  case 0:
-		  HAL_GPIO_WritePin(RED_LED_GPIO_Port, RED_LED_Pin, 0);
-		  HAL_GPIO_WritePin(YELLOW_LED_GPIO_Port, YELLOW_LED_Pin, 1);
-		  HAL_GPIO_WritePin(GREEN_LED_GPIO_Port, GREEN_LED_Pin, 1);
-		  count_0--;
-		  if (count_0 == 0){
-			  state = 1;
-			  count_0 = 5;
-		  }
-		  break;
-	  case 1:
-		  HAL_GPIO_WritePin(RED_LED_GPIO_Port, RED_LED_Pin, 1);
-		  HAL_GPIO_WritePin(YELLOW_LED_GPIO_Port, YELLOW_LED_Pin, 1);
-		  HAL_GPIO_WritePin(GREEN_LED_GPIO_Port, GREEN_LED_Pin, 0);
-		 count_1--;
-		 if (count_1 == 0){
-		 	state = 2;
-		 	count_1 = 3;
-	     }
-		 break;
-	  case 2:
-	  		  HAL_GPIO_WritePin(RED_LED_GPIO_Port, RED_LED_Pin, 1);
-	  		  HAL_GPIO_WritePin(YELLOW_LED_GPIO_Port, YELLOW_LED_Pin, 0);
-	  		  HAL_GPIO_WritePin(GREEN_LED_GPIO_Port, GREEN_LED_Pin, 1);
-	  		 count_2--;
-	  		 if (count_2 == 0){
-	  		 	state = 0;
-	  		 	count_2 = 2;
-	  	     }
-	  		 break;
-	  }
-	  HAL_Delay(1000);
+	  switch (State)
+	 	 {
+	 		 case 0://Xanh1 3s
+	 			 HAL_GPIO_WritePin(GPIOB, GPIO_PIN_0, 0);
+
+	 			 HAL_GPIO_WritePin(GPIOB, GPIO_PIN_1, 0);
+
+	 			 HAL_GPIO_WritePin(GPIOB, GPIO_PIN_2, 1);
+
+	 			 HAL_GPIO_WritePin(GPIOB, GPIO_PIN_3, 1);
+
+	 			 HAL_GPIO_WritePin(GPIOB, GPIO_PIN_4, 0);
+
+	 			 HAL_GPIO_WritePin(GPIOB, GPIO_PIN_5, 0);
+
+	 			 Count_GREEN--;
+	 			 if(Count_GREEN == 0){
+	 				 State = 1;
+	 				 Count_GREEN = 3;
+	 			 }
+	 			 break;
+
+	 		 case 1://Vang1 2s
+
+	 			 HAL_GPIO_WritePin(GPIOB, GPIO_PIN_0, 0);
+
+	 			 HAL_GPIO_WritePin(GPIOB, GPIO_PIN_1, 1);
+
+	 			 HAL_GPIO_WritePin(GPIOB, GPIO_PIN_2, 0);
+
+	 			 HAL_GPIO_WritePin(GPIOB, GPIO_PIN_3, 1);
+
+	 			 HAL_GPIO_WritePin(GPIOB, GPIO_PIN_4, 0);
+
+	 			 HAL_GPIO_WritePin(GPIOB, GPIO_PIN_5, 0);
+
+	 			 Count_YELLOW--;
+	 			 if(Count_YELLOW == 0){
+	 			 		State = 2;
+	 			 	Count_YELLOW = 2;
+	 			 			 }
+	 			 break;
+	 		 case 2://Xanh2 3s
+	 			 HAL_GPIO_WritePin(GPIOB, GPIO_PIN_0, 1);
+
+	 			 HAL_GPIO_WritePin(GPIOB, GPIO_PIN_1, 0);
+
+	 			 HAL_GPIO_WritePin(GPIOB, GPIO_PIN_2, 0);
+
+	 			 HAL_GPIO_WritePin(GPIOB, GPIO_PIN_3, 0);
+
+	 			 HAL_GPIO_WritePin(GPIOB, GPIO_PIN_4, 0);
+
+	 			 HAL_GPIO_WritePin(GPIOB, GPIO_PIN_5, 1);
+
+	 		 		 Count_GREEN--;
+	 		 		 if(Count_GREEN == 0){
+	 		 			State = 3;
+	 		 			Count_GREEN = 3;
+	 		 			 			 }
+	 		 			 break;
+
+	 		 case 3://Vang2 2s
+
+	 					 HAL_GPIO_WritePin(GPIOB, GPIO_PIN_0, 1);
+
+	 					 HAL_GPIO_WritePin(GPIOB, GPIO_PIN_1, 0);
+
+	 					 HAL_GPIO_WritePin(GPIOB, GPIO_PIN_2, 0);
+
+	 					 HAL_GPIO_WritePin(GPIOB, GPIO_PIN_3, 0);
+
+	 					 HAL_GPIO_WritePin(GPIOB, GPIO_PIN_4, 1);
+
+	 					 HAL_GPIO_WritePin(GPIOB, GPIO_PIN_5, 0);
+
+	 					 Count_YELLOW--;
+	 					 if(Count_YELLOW == 0){
+	 					 		State = 0;
+	 					 	Count_YELLOW = 2;
+	 					 			 }
+	 					 break;
+
+	 	 }
+	 	  HAL_Delay(1000);
+
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
@@ -183,17 +237,20 @@ static void MX_GPIO_Init(void)
   /* USER CODE END MX_GPIO_Init_1 */
 
   /* GPIO Ports Clock Enable */
-  __HAL_RCC_GPIOA_CLK_ENABLE();
+  __HAL_RCC_GPIOB_CLK_ENABLE();
 
   /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(GPIOA, RED_LED_Pin|YELLOW_LED_Pin|GREEN_LED_Pin, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(GPIOB, GPIO_PIN_0|GPIO_PIN_1|GPIO_PIN_2|GPIO_PIN_3
+                          |GPIO_PIN_4|GPIO_PIN_5, GPIO_PIN_RESET);
 
-  /*Configure GPIO pins : RED_LED_Pin YELLOW_LED_Pin GREEN_LED_Pin */
-  GPIO_InitStruct.Pin = RED_LED_Pin|YELLOW_LED_Pin|GREEN_LED_Pin;
+  /*Configure GPIO pins : PB0 PB1 PB2 PB3
+                           PB4 PB5 */
+  GPIO_InitStruct.Pin = GPIO_PIN_0|GPIO_PIN_1|GPIO_PIN_2|GPIO_PIN_3
+                          |GPIO_PIN_4|GPIO_PIN_5;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
-  HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
+  HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
 
   /* USER CODE BEGIN MX_GPIO_Init_2 */
 

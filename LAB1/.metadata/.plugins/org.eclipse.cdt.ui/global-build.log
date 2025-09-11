@@ -242,3 +242,167 @@ Finished building: LAB1.hex
  
 Finished building: LAB1.list
  
+08:55:22 **** Incremental Build of configuration Debug for project LAB1 ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F103x6 -c -I../Core/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I../Drivers/STM32F1xx_HAL_Driver/Inc -I../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:99:45: error: 'GPIO_Pin_0' undeclared (first use in this function); did you mean 'GPIO_PIN_0'?
+   99 |                   HAL_GPIO_TogglePin(GPIOB, GPIO_Pin_0 << counter ); //bit shifter
+      |                                             ^~~~~~~~~~
+      |                                             GPIO_PIN_0
+../Core/Src/main.c:99:45: note: each undeclared identifier is reported only once for each function it appears in
+make: *** [Core/Src/subdir.mk:34: Core/Src/main.o] Error 1
+"make -j12 all" terminated with exit code 2. Build might be incomplete.
+08:56:21 **** Incremental Build of configuration Debug for project LAB1 ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F103x6 -c -I../Core/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I../Drivers/STM32F1xx_HAL_Driver/Inc -I../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:99:45: error: 'GPIO_Pin_0' undeclared (first use in this function); did you mean 'GPIO_PIN_0'?
+   99 |                   HAL_GPIO_TogglePin(GPIOB, GPIO_Pin_0 << counter ); //bit shifter
+      |                                             ^~~~~~~~~~
+      |                                             GPIO_PIN_0
+../Core/Src/main.c:99:45: note: each undeclared identifier is reported only once for each function it appears in
+make: *** [Core/Src/subdir.mk:34: Core/Src/main.o] Error 1
+"make -j12 all" terminated with exit code 2. Build might be incomplete.
+08:57:09 **** Incremental Build of configuration Debug for project LAB1 ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F103x6 -c -I../Core/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I../Drivers/STM32F1xx_HAL_Driver/Inc -I../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Core/Src/main.o"
+arm-none-eabi-gcc -o "LAB1.elf" @"objects.list"   -mcpu=cortex-m3 -T"E:\Nam4\VXL_VDK\STM32LAB1\LAB1\LAB1\STM32F103C6TX_FLASH.ld" --specs=nosys.specs -Wl,-Map="LAB1.map" -Wl,--gc-sections -static --specs=nano.specs -mfloat-abi=soft -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: LAB1.elf
+ 
+arm-none-eabi-size  LAB1.elf 
+arm-none-eabi-objdump -h -S LAB1.elf  > "LAB1.list"
+arm-none-eabi-objcopy  -O ihex LAB1.elf  "LAB1.hex"
+   text	   data	    bss	    dec	    hex	filename
+   4620	     12	   1572	   6204	   183c	LAB1.elf
+Finished building: default.size.stdout
+ 
+Finished building: LAB1.hex
+ 
+Finished building: LAB1.list
+ 
+08:58:33 **** Incremental Build of configuration Debug for project LAB1 ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F103x6 -c -I../Core/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I../Drivers/STM32F1xx_HAL_Driver/Inc -I../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Core/Src/main.o"
+arm-none-eabi-gcc -o "LAB1.elf" @"objects.list"   -mcpu=cortex-m3 -T"E:\Nam4\VXL_VDK\STM32LAB1\LAB1\LAB1\STM32F103C6TX_FLASH.ld" --specs=nosys.specs -Wl,-Map="LAB1.map" -Wl,--gc-sections -static --specs=nano.specs -mfloat-abi=soft -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: LAB1.elf
+ 
+arm-none-eabi-size  LAB1.elf 
+arm-none-eabi-objdump -h -S LAB1.elf  > "LAB1.list"
+arm-none-eabi-objcopy  -O ihex LAB1.elf  "LAB1.hex"
+   text	   data	    bss	    dec	    hex	filename
+   4620	     12	   1572	   6204	   183c	LAB1.elf
+Finished building: default.size.stdout
+ 
+Finished building: LAB1.hex
+Finished building: LAB1.list
+ 
+ 
+09:00:09 **** Incremental Build of configuration Debug for project LAB1 ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F103x6 -c -I../Core/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I../Drivers/STM32F1xx_HAL_Driver/Inc -I../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:103:14: warning: suggest parentheses around assignment used as truth value [-Wparentheses]
+  103 |           if(counter = 12) counter= 0;
+      |              ^~~~~~~
+arm-none-eabi-gcc -o "LAB1.elf" @"objects.list"   -mcpu=cortex-m3 -T"E:\Nam4\VXL_VDK\STM32LAB1\LAB1\LAB1\STM32F103C6TX_FLASH.ld" --specs=nosys.specs -Wl,-Map="LAB1.map" -Wl,--gc-sections -static --specs=nano.specs -mfloat-abi=soft -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: LAB1.elf
+ 
+arm-none-eabi-size  LAB1.elf 
+arm-none-eabi-objdump -h -S LAB1.elf  > "LAB1.list"
+arm-none-eabi-objcopy  -O ihex LAB1.elf  "LAB1.hex"
+   text	   data	    bss	    dec	    hex	filename
+   4620	     16	   1568	   6204	   183c	LAB1.elf
+Finished building: default.size.stdout
+ 
+Finished building: LAB1.hex
+Finished building: LAB1.list
+ 
+ 
+09:00:41 **** Incremental Build of configuration Debug for project LAB1 ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F103x6 -c -I../Core/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I../Drivers/STM32F1xx_HAL_Driver/Inc -I../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:103:14: warning: suggest parentheses around assignment used as truth value [-Wparentheses]
+  103 |           if(counter = 12) counter= 0;
+      |              ^~~~~~~
+arm-none-eabi-gcc -o "LAB1.elf" @"objects.list"   -mcpu=cortex-m3 -T"E:\Nam4\VXL_VDK\STM32LAB1\LAB1\LAB1\STM32F103C6TX_FLASH.ld" --specs=nosys.specs -Wl,-Map="LAB1.map" -Wl,--gc-sections -static --specs=nano.specs -mfloat-abi=soft -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: LAB1.elf
+ 
+arm-none-eabi-size  LAB1.elf 
+arm-none-eabi-objdump -h -S LAB1.elf  > "LAB1.list"
+arm-none-eabi-objcopy  -O ihex LAB1.elf  "LAB1.hex"
+   text	   data	    bss	    dec	    hex	filename
+   4620	     16	   1568	   6204	   183c	LAB1.elf
+Finished building: default.size.stdout
+ 
+Finished building: LAB1.hex
+ 
+Finished building: LAB1.list
+ 
+09:01:03 **** Incremental Build of configuration Debug for project LAB1 ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F103x6 -c -I../Core/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I../Drivers/STM32F1xx_HAL_Driver/Inc -I../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:103:15: warning: suggest parentheses around assignment used as truth value [-Wparentheses]
+  103 |           if (counter = 12) counter= 0;
+      |               ^~~~~~~
+arm-none-eabi-gcc -o "LAB1.elf" @"objects.list"   -mcpu=cortex-m3 -T"E:\Nam4\VXL_VDK\STM32LAB1\LAB1\LAB1\STM32F103C6TX_FLASH.ld" --specs=nosys.specs -Wl,-Map="LAB1.map" -Wl,--gc-sections -static --specs=nano.specs -mfloat-abi=soft -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: LAB1.elf
+ 
+arm-none-eabi-size  LAB1.elf 
+arm-none-eabi-objdump -h -S LAB1.elf  > "LAB1.list"
+arm-none-eabi-objcopy  -O ihex LAB1.elf  "LAB1.hex"
+   text	   data	    bss	    dec	    hex	filename
+   4620	     16	   1568	   6204	   183c	LAB1.elf
+Finished building: default.size.stdout
+ 
+Finished building: LAB1.hex
+ 
+Finished building: LAB1.list
+ 
+09:02:08 **** Incremental Build of configuration Debug for project LAB1 ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F103x6 -c -I../Core/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I../Drivers/STM32F1xx_HAL_Driver/Inc -I../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:103:15: warning: suggest parentheses around assignment used as truth value [-Wparentheses]
+  103 |           if (counter = 12) counter= 0;
+      |               ^~~~~~~
+arm-none-eabi-gcc -o "LAB1.elf" @"objects.list"   -mcpu=cortex-m3 -T"E:\Nam4\VXL_VDK\STM32LAB1\LAB1\LAB1\STM32F103C6TX_FLASH.ld" --specs=nosys.specs -Wl,-Map="LAB1.map" -Wl,--gc-sections -static --specs=nano.specs -mfloat-abi=soft -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: LAB1.elf
+ 
+arm-none-eabi-size  LAB1.elf 
+arm-none-eabi-objdump -h -S LAB1.elf  > "LAB1.list"
+arm-none-eabi-objcopy  -O ihex LAB1.elf  "LAB1.hex"
+   text	   data	    bss	    dec	    hex	filename
+   4628	     16	   1568	   6212	   1844	LAB1.elf
+Finished building: default.size.stdout
+ 
+Finished building: LAB1.hex
+Finished building: LAB1.list
+ 
+ 
+09:03:25 **** Incremental Build of configuration Debug for project LAB1 ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F103x6 -c -I../Core/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I../Drivers/STM32F1xx_HAL_Driver/Inc -I../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Core/Src/main.o"
+arm-none-eabi-gcc -o "LAB1.elf" @"objects.list"   -mcpu=cortex-m3 -T"E:\Nam4\VXL_VDK\STM32LAB1\LAB1\LAB1\STM32F103C6TX_FLASH.ld" --specs=nosys.specs -Wl,-Map="LAB1.map" -Wl,--gc-sections -static --specs=nano.specs -mfloat-abi=soft -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: LAB1.elf
+ 
+arm-none-eabi-size  LAB1.elf 
+arm-none-eabi-objdump -h -S LAB1.elf  > "LAB1.list"
+arm-none-eabi-objcopy  -O ihex LAB1.elf  "LAB1.hex"
+   text	   data	    bss	    dec	    hex	filename
+   4628	     16	   1568	   6212	   1844	LAB1.elf
+Finished building: default.size.stdout
+ 
+Finished building: LAB1.hex
+Finished building: LAB1.list
+ 
+ 
+09:04:25 **** Incremental Build of configuration Debug for project LAB1 ****
+make -j12 all 
+arm-none-eabi-size  LAB1.elf 
+   text	   data	    bss	    dec	    hex	filename
+   4628	     16	   1568	   6212	   1844	LAB1.elf
+Finished building: default.size.stdout
+ 

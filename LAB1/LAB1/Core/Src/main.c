@@ -42,7 +42,7 @@
 /* Private variables ---------------------------------------------------------*/
 
 /* USER CODE BEGIN PV */
-int counter = 0, count_GREEN = 3, count_YELLOW = 2, count_RED =5, state =0;
+int counter = 12;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -54,107 +54,8 @@ static void MX_GPIO_Init(void);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
-void display7SEG(int num){
-	switch(num){
-	case 0:
-		HAL_GPIO_WritePin(GPIOA, GPIO_PIN_1, 0);
-		HAL_GPIO_WritePin(GPIOA, GPIO_PIN_2, 0);
-		HAL_GPIO_WritePin(GPIOA, GPIO_PIN_3, 0);
-		HAL_GPIO_WritePin(GPIOA, GPIO_PIN_4, 0);
-		HAL_GPIO_WritePin(GPIOA, GPIO_PIN_5, 0);
-		HAL_GPIO_WritePin(GPIOA, GPIO_PIN_6, 0);
-		HAL_GPIO_WritePin(GPIOA, GPIO_PIN_7, 1);
 
-		break;
-	case 1:
-		HAL_GPIO_WritePin(GPIOA, GPIO_PIN_1, 1);
-		HAL_GPIO_WritePin(GPIOA, GPIO_PIN_2, 0);
-		HAL_GPIO_WritePin(GPIOA, GPIO_PIN_3, 0);
-		HAL_GPIO_WritePin(GPIOA, GPIO_PIN_4, 1);
-		HAL_GPIO_WritePin(GPIOA, GPIO_PIN_5, 1);
-		HAL_GPIO_WritePin(GPIOA, GPIO_PIN_6, 1);
-		HAL_GPIO_WritePin(GPIOA, GPIO_PIN_7, 1);
-			break;
-	case 2:
-		HAL_GPIO_WritePin(GPIOA, GPIO_PIN_1, 0);
-		HAL_GPIO_WritePin(GPIOA, GPIO_PIN_2, 0);
-		HAL_GPIO_WritePin(GPIOA, GPIO_PIN_3, 1);
-		HAL_GPIO_WritePin(GPIOA, GPIO_PIN_4, 0);
-		HAL_GPIO_WritePin(GPIOA, GPIO_PIN_5, 0);
-		HAL_GPIO_WritePin(GPIOA, GPIO_PIN_6, 1);
-		HAL_GPIO_WritePin(GPIOA, GPIO_PIN_7, 0);
-			break;
-	case 3:
-		HAL_GPIO_WritePin(GPIOA, GPIO_PIN_1, 0);
-		HAL_GPIO_WritePin(GPIOA, GPIO_PIN_2, 0);
-		HAL_GPIO_WritePin(GPIOA, GPIO_PIN_3, 0);
-		HAL_GPIO_WritePin(GPIOA, GPIO_PIN_4, 0);
-		HAL_GPIO_WritePin(GPIOA, GPIO_PIN_5, 1);
-		HAL_GPIO_WritePin(GPIOA, GPIO_PIN_6, 1);
-		HAL_GPIO_WritePin(GPIOA, GPIO_PIN_7, 0);
-			break;
-	case 4:
-		HAL_GPIO_WritePin(GPIOA, GPIO_PIN_1, 1);
-		HAL_GPIO_WritePin(GPIOA, GPIO_PIN_2, 0);
-		HAL_GPIO_WritePin(GPIOA, GPIO_PIN_3, 0);
-		HAL_GPIO_WritePin(GPIOA, GPIO_PIN_4, 1);
-		HAL_GPIO_WritePin(GPIOA, GPIO_PIN_5, 1);
-		HAL_GPIO_WritePin(GPIOA, GPIO_PIN_6, 0);
-		HAL_GPIO_WritePin(GPIOA, GPIO_PIN_7, 0);
 
-			break;
-	case 5:
-		HAL_GPIO_WritePin(GPIOA, GPIO_PIN_1, 0);
-		HAL_GPIO_WritePin(GPIOA, GPIO_PIN_2, 1);
-		HAL_GPIO_WritePin(GPIOA, GPIO_PIN_3, 0);
-		HAL_GPIO_WritePin(GPIOA, GPIO_PIN_4, 0);
-		HAL_GPIO_WritePin(GPIOA, GPIO_PIN_5, 1);
-		HAL_GPIO_WritePin(GPIOA, GPIO_PIN_6, 0);
-		HAL_GPIO_WritePin(GPIOA, GPIO_PIN_7, 0);
-
-			break;
-	case 6:
-		HAL_GPIO_WritePin(GPIOA, GPIO_PIN_1, 0);
-		HAL_GPIO_WritePin(GPIOA, GPIO_PIN_2, 1);
-		HAL_GPIO_WritePin(GPIOA, GPIO_PIN_3, 0);
-		HAL_GPIO_WritePin(GPIOA, GPIO_PIN_4, 0);
-		HAL_GPIO_WritePin(GPIOA, GPIO_PIN_5, 0);
-		HAL_GPIO_WritePin(GPIOA, GPIO_PIN_6, 0);
-		HAL_GPIO_WritePin(GPIOA, GPIO_PIN_7, 0);
-
-			break;
-	case 7:
-		HAL_GPIO_WritePin(GPIOA, GPIO_PIN_1, 0);
-		HAL_GPIO_WritePin(GPIOA, GPIO_PIN_2, 0);
-		HAL_GPIO_WritePin(GPIOA, GPIO_PIN_3, 0);
-		HAL_GPIO_WritePin(GPIOA, GPIO_PIN_4, 1);
-		HAL_GPIO_WritePin(GPIOA, GPIO_PIN_5, 1);
-		HAL_GPIO_WritePin(GPIOA, GPIO_PIN_6, 0);
-		HAL_GPIO_WritePin(GPIOA, GPIO_PIN_7, 1);
-			break;
-	case 8:
-		HAL_GPIO_WritePin(GPIOA, GPIO_PIN_1, 0);
-		HAL_GPIO_WritePin(GPIOA, GPIO_PIN_2, 0);
-		HAL_GPIO_WritePin(GPIOA, GPIO_PIN_3, 0);
-		HAL_GPIO_WritePin(GPIOA, GPIO_PIN_4, 0);
-		HAL_GPIO_WritePin(GPIOA, GPIO_PIN_5, 0);
-		HAL_GPIO_WritePin(GPIOA, GPIO_PIN_6, 0);
-		HAL_GPIO_WritePin(GPIOA, GPIO_PIN_7, 0);
-
-			break;
-	case 9:
-		HAL_GPIO_WritePin(GPIOA, GPIO_PIN_1, 0);
-		HAL_GPIO_WritePin(GPIOA, GPIO_PIN_2, 0);
-		HAL_GPIO_WritePin(GPIOA, GPIO_PIN_3, 0);
-		HAL_GPIO_WritePin(GPIOA, GPIO_PIN_4, 0);
-		HAL_GPIO_WritePin(GPIOA, GPIO_PIN_5, 1);
-		HAL_GPIO_WritePin(GPIOA, GPIO_PIN_6, 0);
-		HAL_GPIO_WritePin(GPIOA, GPIO_PIN_7, 0);
-
-			break;
-
-	}
-}
 /* USER CODE END 0 */
 
 /**
@@ -194,20 +95,38 @@ int main(void)
   /* USER CODE BEGIN WHILE */
   while (1)
   {
+	  while (counter >= 0 && counter < 12) {
+		  HAL_GPIO_TogglePin(GPIOB, GPIO_PIN_0 << counter ); //bit shifter
+		  counter++;
+		  HAL_Delay(1000);
+	  }
+	  if (counter == 12) counter= 0;
 
-	  switch (state){
-	  case 0://Xanh1 3s
-			 HAL_GPIO_WritePin(GPIOB, GPIO_PIN_0, RESET);
+	  /*switch (state){
+	  case 0:
+			 HAL_GPIO_WritePin(GPIOB, GPIO_PIN_0, 1);
 
-			 HAL_GPIO_WritePin(GPIOB, GPIO_PIN_1, RESET);
+			 HAL_GPIO_WritePin(GPIOB, GPIO_PIN_1, 0);
 
-			 HAL_GPIO_WritePin(GPIOB, GPIO_PIN_2, SET);
+			 HAL_GPIO_WritePin(GPIOB, GPIO_PIN_2, 0);
 
-			 HAL_GPIO_WritePin(GPIOB, GPIO_PIN_3, SET);
+			 HAL_GPIO_WritePin(GPIOB, GPIO_PIN_3, 0);
 
-			 HAL_GPIO_WritePin(GPIOB, GPIO_PIN_4, RESET);
+			 HAL_GPIO_WritePin(GPIOB, GPIO_PIN_4, 0);
 
-			 HAL_GPIO_WritePin(GPIOB, GPIO_PIN_5, RESET);
+			 HAL_GPIO_WritePin(GPIOB, GPIO_PIN_5, 0);
+
+			 HAL_GPIO_WritePin(GPIOB, GPIO_PIN_6, 0);
+
+			 HAL_GPIO_WritePin(GPIOB, GPIO_PIN_7, 0);
+
+			 HAL_GPIO_WritePin(GPIOB, GPIO_PIN_8, 0);
+
+			 HAL_GPIO_WritePin(GPIOB, GPIO_PIN_9, 0);
+
+			 HAL_GPIO_WritePin(GPIOB, GPIO_PIN_10, 0);
+
+			 HAL_GPIO_WritePin(GPIOB, GPIO_PIN_11, 0);
 
 			 count_GREEN--;
 			 display7SEG(count_GREEN);
@@ -282,7 +201,7 @@ int main(void)
 					 			 }
 					 break;
 	  }
-  HAL_Delay(1000);
+  HAL_Delay(1000);*/
 
     /* USER CODE END WHILE */
 
@@ -340,30 +259,19 @@ static void MX_GPIO_Init(void)
   /* USER CODE END MX_GPIO_Init_1 */
 
   /* GPIO Ports Clock Enable */
-  __HAL_RCC_GPIOA_CLK_ENABLE();
   __HAL_RCC_GPIOB_CLK_ENABLE();
 
   /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(GPIOA, GPIO_PIN_1|GPIO_PIN_2|GPIO_PIN_3|GPIO_PIN_4
-                          |GPIO_PIN_5|GPIO_PIN_6|GPIO_PIN_7, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(GPIOB, GPIO_PIN_0|GPIO_PIN_1|GPIO_PIN_2|GPIO_PIN_10
+                          |GPIO_PIN_11|GPIO_PIN_3|GPIO_PIN_4|GPIO_PIN_5
+                          |GPIO_PIN_6|GPIO_PIN_7|GPIO_PIN_8|GPIO_PIN_9, GPIO_PIN_RESET);
 
-  /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(GPIOB, GPIO_PIN_0|GPIO_PIN_1|GPIO_PIN_2|GPIO_PIN_3
-                          |GPIO_PIN_4|GPIO_PIN_5, GPIO_PIN_RESET);
-
-  /*Configure GPIO pins : PA1 PA2 PA3 PA4
-                           PA5 PA6 PA7 */
-  GPIO_InitStruct.Pin = GPIO_PIN_1|GPIO_PIN_2|GPIO_PIN_3|GPIO_PIN_4
-                          |GPIO_PIN_5|GPIO_PIN_6|GPIO_PIN_7;
-  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
-  GPIO_InitStruct.Pull = GPIO_NOPULL;
-  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
-  HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
-
-  /*Configure GPIO pins : PB0 PB1 PB2 PB3
-                           PB4 PB5 */
-  GPIO_InitStruct.Pin = GPIO_PIN_0|GPIO_PIN_1|GPIO_PIN_2|GPIO_PIN_3
-                          |GPIO_PIN_4|GPIO_PIN_5;
+  /*Configure GPIO pins : PB0 PB1 PB2 PB10
+                           PB11 PB3 PB4 PB5
+                           PB6 PB7 PB8 PB9 */
+  GPIO_InitStruct.Pin = GPIO_PIN_0|GPIO_PIN_1|GPIO_PIN_2|GPIO_PIN_10
+                          |GPIO_PIN_11|GPIO_PIN_3|GPIO_PIN_4|GPIO_PIN_5
+                          |GPIO_PIN_6|GPIO_PIN_7|GPIO_PIN_8|GPIO_PIN_9;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;

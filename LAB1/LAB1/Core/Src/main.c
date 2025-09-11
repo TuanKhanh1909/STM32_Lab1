@@ -42,7 +42,7 @@
 /* Private variables ---------------------------------------------------------*/
 
 /* USER CODE BEGIN PV */
-int counter = 0;
+int counter = 0, count_GREEN = 3, count_YELLOW = 2, count_RED =5, state =0;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -194,11 +194,96 @@ int main(void)
   /* USER CODE BEGIN WHILE */
   while (1)
   {
-	  if (counter >= 10){
-	  		  counter = 0;
-	  	  }
-	  display7SEG(counter++);
-	  HAL_Delay(1000);
+
+	  switch (state){
+	  case 0://Xanh1 3s
+			 HAL_GPIO_WritePin(GPIOB, GPIO_PIN_0, RESET);
+
+			 HAL_GPIO_WritePin(GPIOB, GPIO_PIN_1, RESET);
+
+			 HAL_GPIO_WritePin(GPIOB, GPIO_PIN_2, SET);
+
+			 HAL_GPIO_WritePin(GPIOB, GPIO_PIN_3, SET);
+
+			 HAL_GPIO_WritePin(GPIOB, GPIO_PIN_4, RESET);
+
+			 HAL_GPIO_WritePin(GPIOB, GPIO_PIN_5, RESET);
+
+			 count_GREEN--;
+			 display7SEG(count_GREEN);
+			 if(count_GREEN == 0){
+				 state = 1;
+				 count_GREEN = 3;
+			 }
+			 break;
+
+		 case 1://Vang1 2s
+
+			 HAL_GPIO_WritePin(GPIOB, GPIO_PIN_0, RESET);
+
+			 HAL_GPIO_WritePin(GPIOB, GPIO_PIN_1, SET);
+
+			 HAL_GPIO_WritePin(GPIOB, GPIO_PIN_2, RESET);
+
+			 HAL_GPIO_WritePin(GPIOB, GPIO_PIN_3, SET);
+
+			 HAL_GPIO_WritePin(GPIOB, GPIO_PIN_4, RESET);
+
+			 HAL_GPIO_WritePin(GPIOB, GPIO_PIN_5, RESET);
+
+			 count_YELLOW--;
+			 display7SEG(count_YELLOW);
+			 if(count_YELLOW == 0){
+			 		state = 2;
+			 	count_YELLOW = 2;
+			 			 }
+			 break;
+		 case 2://Do 3s
+			 HAL_GPIO_WritePin(GPIOB, GPIO_PIN_0, SET);
+
+			 HAL_GPIO_WritePin(GPIOB, GPIO_PIN_1, RESET);
+
+			 HAL_GPIO_WritePin(GPIOB, GPIO_PIN_2, RESET);
+
+			 HAL_GPIO_WritePin(GPIOB, GPIO_PIN_3, RESET);
+
+			 HAL_GPIO_WritePin(GPIOB, GPIO_PIN_4, RESET);
+
+			 HAL_GPIO_WritePin(GPIOB, GPIO_PIN_5, SET);
+
+		 		 count_RED--;
+		 		display7SEG( count_RED);
+		 		 if(count_RED == 2){
+		 			state = 3;
+
+		 		 }
+		 			 break;
+
+		 case 3://Do 2s
+
+					 HAL_GPIO_WritePin(GPIOB, GPIO_PIN_0, SET);
+
+					 HAL_GPIO_WritePin(GPIOB, GPIO_PIN_1, RESET);
+
+					 HAL_GPIO_WritePin(GPIOB, GPIO_PIN_2, RESET);
+
+					 HAL_GPIO_WritePin(GPIOB, GPIO_PIN_3, RESET);
+
+					 HAL_GPIO_WritePin(GPIOB, GPIO_PIN_4, SET);
+
+					 HAL_GPIO_WritePin(GPIOB, GPIO_PIN_5, RESET);
+
+					 count_RED--;
+					 display7SEG(count_RED);
+					 if(count_RED == 0){
+					 	count_RED = 5 ;
+					 	state = 0;
+
+					 			 }
+					 break;
+	  }
+  HAL_Delay(1000);
+
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
@@ -256,10 +341,15 @@ static void MX_GPIO_Init(void)
 
   /* GPIO Ports Clock Enable */
   __HAL_RCC_GPIOA_CLK_ENABLE();
+  __HAL_RCC_GPIOB_CLK_ENABLE();
 
   /*Configure GPIO pin Output Level */
   HAL_GPIO_WritePin(GPIOA, GPIO_PIN_1|GPIO_PIN_2|GPIO_PIN_3|GPIO_PIN_4
                           |GPIO_PIN_5|GPIO_PIN_6|GPIO_PIN_7, GPIO_PIN_RESET);
+
+  /*Configure GPIO pin Output Level */
+  HAL_GPIO_WritePin(GPIOB, GPIO_PIN_0|GPIO_PIN_1|GPIO_PIN_2|GPIO_PIN_3
+                          |GPIO_PIN_4|GPIO_PIN_5, GPIO_PIN_RESET);
 
   /*Configure GPIO pins : PA1 PA2 PA3 PA4
                            PA5 PA6 PA7 */
@@ -269,6 +359,15 @@ static void MX_GPIO_Init(void)
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
   HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
+
+  /*Configure GPIO pins : PB0 PB1 PB2 PB3
+                           PB4 PB5 */
+  GPIO_InitStruct.Pin = GPIO_PIN_0|GPIO_PIN_1|GPIO_PIN_2|GPIO_PIN_3
+                          |GPIO_PIN_4|GPIO_PIN_5;
+  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+  HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
 
   /* USER CODE BEGIN MX_GPIO_Init_2 */
 

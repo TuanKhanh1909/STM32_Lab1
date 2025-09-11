@@ -141,3 +141,104 @@ Finished building: LAB1.hex
  
 Finished building: LAB1.list
  
+08:18:35 **** Incremental Build of configuration Debug for project LAB1 ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F103x6 -c -I../Core/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I../Drivers/STM32F1xx_HAL_Driver/Inc -I../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:217:26: error: 'Count_GREEN' undeclared (first use in this function); did you mean 'count_GREEN'?
+  217 |                          Count_GREEN--;
+      |                          ^~~~~~~~~~~
+      |                          count_GREEN
+../Core/Src/main.c:217:26: note: each undeclared identifier is reported only once for each function it appears in
+../Core/Src/main.c:220:34: error: 'State' undeclared (first use in this function); did you mean 'state'?
+  220 |                                  State = 1;
+      |                                  ^~~~~
+      |                                  state
+../Core/Src/main.c:239:26: error: 'Count_YELLOW' undeclared (first use in this function); did you mean 'count_YELLOW'?
+  239 |                          Count_YELLOW--;
+      |                          ^~~~~~~~~~~~
+      |                          count_YELLOW
+../Core/Src/main.c:259:34: error: 'Count_RED' undeclared (first use in this function); did you mean 'count_RED'?
+  259 |                                  Count_RED--;
+      |                                  ^~~~~~~~~
+      |                                  count_RED
+../Core/Src/main.c:267:18: error: case label not within a switch statement
+  267 |                  case 3://Do 2s
+      |                  ^~~~
+../Core/Src/main.c: At top level:
+../Core/Src/main.c:296:1: error: expected identifier or '(' before '}' token
+  296 | }
+      | ^
+make: *** [Core/Src/subdir.mk:34: Core/Src/main.o] Error 1
+"make -j12 all" terminated with exit code 2. Build might be incomplete.
+08:21:18 **** Incremental Build of configuration Debug for project LAB1 ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F103x6 -c -I../Core/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I../Drivers/STM32F1xx_HAL_Driver/Inc -I../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:262:18: error: case label not within a switch statement
+  262 |                  case 3://Do 2s
+      |                  ^~~~
+../Core/Src/main.c: At top level:
+../Core/Src/main.c:292:1: error: expected identifier or '(' before '}' token
+  292 | }
+      | ^
+make: *** [Core/Src/subdir.mk:34: Core/Src/main.o] Error 1
+"make -j12 all" terminated with exit code 2. Build might be incomplete.
+08:22:32 **** Incremental Build of configuration Debug for project LAB1 ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F103x6 -c -I../Core/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I../Drivers/STM32F1xx_HAL_Driver/Inc -I../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Core/Src/main.o"
+arm-none-eabi-gcc -o "LAB1.elf" @"objects.list"   -mcpu=cortex-m3 -T"E:\Nam4\VXL_VDK\STM32LAB1\LAB1\LAB1\STM32F103C6TX_FLASH.ld" --specs=nosys.specs -Wl,-Map="LAB1.map" -Wl,--gc-sections -static --specs=nano.specs -mfloat-abi=soft -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: LAB1.elf
+ 
+arm-none-eabi-size  LAB1.elf 
+arm-none-eabi-objdump -h -S LAB1.elf  > "LAB1.list"
+arm-none-eabi-objcopy  -O ihex LAB1.elf  "LAB1.hex"
+   text	   data	    bss	    dec	    hex	filename
+   5832	     24	   1576	   7432	   1d08	LAB1.elf
+Finished building: default.size.stdout
+ 
+Finished building: LAB1.hex
+ 
+Finished building: LAB1.list
+ 
+08:23:57 **** Incremental Build of configuration Debug for project LAB1 ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F103x6 -c -I../Core/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I../Drivers/STM32F1xx_HAL_Driver/Inc -I../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Core/Src/main.o"
+arm-none-eabi-gcc -o "LAB1.elf" @"objects.list"   -mcpu=cortex-m3 -T"E:\Nam4\VXL_VDK\STM32LAB1\LAB1\LAB1\STM32F103C6TX_FLASH.ld" --specs=nosys.specs -Wl,-Map="LAB1.map" -Wl,--gc-sections -static --specs=nano.specs -mfloat-abi=soft -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: LAB1.elf
+ 
+arm-none-eabi-size  LAB1.elf 
+arm-none-eabi-objdump -h -S LAB1.elf  > "LAB1.list"
+arm-none-eabi-objcopy  -O ihex LAB1.elf  "LAB1.hex"
+   text	   data	    bss	    dec	    hex	filename
+   5832	     24	   1576	   7432	   1d08	LAB1.elf
+Finished building: default.size.stdout
+ 
+Finished building: LAB1.hex
+Finished building: LAB1.list
+ 
+ 
+08:25:43 **** Incremental Build of configuration Debug for project LAB1 ****
+make -j12 all 
+arm-none-eabi-size  LAB1.elf 
+   text	   data	    bss	    dec	    hex	filename
+   5832	     24	   1576	   7432	   1d08	LAB1.elf
+Finished building: default.size.stdout
+ 
+08:29:17 **** Incremental Build of configuration Debug for project LAB1 ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F103x6 -c -I../Core/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I../Drivers/STM32F1xx_HAL_Driver/Inc -I../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Core/Src/main.o"
+arm-none-eabi-gcc -o "LAB1.elf" @"objects.list"   -mcpu=cortex-m3 -T"E:\Nam4\VXL_VDK\STM32LAB1\LAB1\LAB1\STM32F103C6TX_FLASH.ld" --specs=nosys.specs -Wl,-Map="LAB1.map" -Wl,--gc-sections -static --specs=nano.specs -mfloat-abi=soft -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: LAB1.elf
+ 
+arm-none-eabi-size  LAB1.elf 
+arm-none-eabi-objdump -h -S LAB1.elf  > "LAB1.list"
+arm-none-eabi-objcopy  -O ihex LAB1.elf  "LAB1.hex"
+   text	   data	    bss	    dec	    hex	filename
+   5832	     24	   1576	   7432	   1d08	LAB1.elf
+Finished building: default.size.stdout
+ 
+Finished building: LAB1.hex
+ 
+Finished building: LAB1.list
+ 

@@ -54,8 +54,19 @@ static void MX_GPIO_Init(void);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
+void clearAllClock(){
+	HAL_GPIO_WritePin(GPIOB, GPIO_PIN_All, 0);
+}
 
+void setNumberOnClock(int num){
+	if (num >= 0 && num <= 11) HAL_GPIO_WritePin(GPIOB, GPIO_PIN_0 << num, 1);
+	else return;
+}
 
+void clearNumberOnClock(int num){
+	if (num >=0 && num <= 11) HAL_GPIO_WritePin(GPIOB, GPIO_PIN_0 << num, 0);
+	else return;
+}
 /* USER CODE END 0 */
 
 /**
@@ -96,7 +107,7 @@ int main(void)
   while (1)
   {
 	  while (counter >= 0 && counter < 12) {
-		  HAL_GPIO_TogglePin(GPIOB, GPIO_PIN_0 << counter ); //bit shifter
+		  setNumberOnClock(counter); //bit shifter
 		  counter++;
 		  HAL_Delay(1000);
 	  }

@@ -1,10 +1,10 @@
-09:04:25 **** Incremental Build of configuration Debug for project LAB1 ****
+09:18:25 **** Incremental Build of configuration Debug for project LAB1 ****
 make -j12 all 
 arm-none-eabi-size  LAB1.elf 
    text	   data	    bss	    dec	    hex	filename
-   4628	     16	   1568	   6212	   1844	LAB1.elf
+   4620	     16	   1568	   6204	   183c	LAB1.elf
 Finished building: default.size.stdout
  
 
-09:04:25 Build Finished. 0 errors, 0 warnings. (took 413ms)
+09:18:26 Build Finished. 0 errors, 0 warnings. (took 405ms)
 

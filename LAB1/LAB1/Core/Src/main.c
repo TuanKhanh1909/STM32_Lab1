@@ -31,7 +31,11 @@
 
 /* Private define ------------------------------------------------------------*/
 /* USER CODE BEGIN PD */
-
+struct time {
+	int hour;
+	int minute;
+	int second;
+};
 /* USER CODE END PD */
 
 /* Private macro -------------------------------------------------------------*/
@@ -42,7 +46,7 @@
 /* Private variables ---------------------------------------------------------*/
 
 /* USER CODE BEGIN PV */
-int counter = 12;
+
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -99,20 +103,38 @@ int main(void)
   /* Initialize all configured peripherals */
   MX_GPIO_Init();
   /* USER CODE BEGIN 2 */
-
+struct time time = {11, 59, 50};
   /* USER CODE END 2 */
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
   while (1)
   {
-	  while (counter >= 0 && counter < 12) {
-		  setNumberOnClock(counter); //bit shifter
-		  counter++;
-		  HAL_Delay(1000);
-	  }
-	  if (counter == 12) counter= 0;
+	  time.hour = time.hour == 12 ? time.hour - 12 : time.hour;
+	  int tmpHour = time.hour;
+	  int tmpMinute = time.minute;
+	  int tmpSecond = time.second;
+	  setNumberOnClock(time.hour);
+	  setNumberOnClock(time.minute/5);
+	  setNumberOnClock(time.second/5);
+	  HAL_Delay(1000);
 
+	  time.second++;
+	  if (time.second == 60){
+		  time.second = 0;
+		  time.minute++;
+		  if(time.minute == 60){
+			  time.minute = 0;
+			  time.hour++;
+			  if(time.hour == 12){
+				  time.hour = 0;
+			  }
+		  }
+	  }
+
+	  clearNumberOnClock(tmpSecond /5);
+	  if ((time.minute / 5) != (tmpMinute / 5)) clearNumberOnClock(tmpMinute/5);
+	  if (time.hour != tmpHour) clearNumberOnClock(tmpHour);
 	  /*switch (state){
 	  case 0:
 			 HAL_GPIO_WritePin(GPIOB, GPIO_PIN_0, 1);
